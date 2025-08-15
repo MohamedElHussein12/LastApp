@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Menus - Restaurant Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+      <div class="max-w-screen-xl mx-auto px-4">
+        <h1 class="text-2xl py-4">Restaurant Dashboard</h1>
+      </div>
+    </header>
+
+    <main class="max-w-screen-xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-6">
+      <aside class="bg-white border border-slate-200 rounded-xl p-4 h-fit">
+        <nav class="grid gap-1.5">
+          <a href="index.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Overview</a>
+          <a href="orders.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Orders</a>
+          <a href="menus.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100 bg-sky-100 text-sky-700">Menus</a>
+          <a href="tables.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Tables</a>
+          <a href="staff.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Staff</a>
+          <a href="settings.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Settings</a>
+        </nav>
+      </aside>
+
+      <section class="grid gap-6">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="bg-white border border-slate-200 rounded-xl p-4">
+            <h3 class="text-sm text-slate-600 mb-1">Appetizers</h3>
+            <p class="text-2xl font-bold">12</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-4">
+            <h3 class="text-sm text-slate-600 mb-1">Mains</h3>
+            <p class="text-2xl font-bold">18</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-4">
+            <h3 class="text-sm text-slate-600 mb-1">Desserts</h3>
+            <p class="text-2xl font-bold">7</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-4">
+            <h3 class="text-sm text-slate-600 mb-1">Beverages</h3>
+            <p class="text-2xl font-bold">14</p>
+          </div>
+        </div>
+
+        <section class="bg-white border border-slate-200 rounded-xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base">Menu Items</h2>
+            <button id="addItemBtn" class="px-3 py-2 rounded-lg bg-sky-600 text-white hover:bg-sky-700 transition-colors">Add Item</button>
+          </div>
+          <div class="grid gap-1.5">
+            <div class="grid grid-cols-[1.5fr_1fr_1fr_1fr] gap-3 p-3 border border-slate-200 rounded-lg bg-slate-50 text-slate-600 font-semibold">
+              <div>Name</div>
+              <div>Category</div>
+              <div>Price</div>
+              <div>Availability</div>
+            </div>
+            <div class="grid grid-cols-[1.5fr_1fr_1fr_1fr] gap-3 p-3 border border-slate-200 rounded-lg">
+              <div>Margherita Pizza</div>
+              <div>Mains</div>
+              <div>$12.00</div>
+              <div><span class="inline-block px-2 py-0.5 rounded-full text-xs leading-5 text-white bg-emerald-500">In Stock</span></div>
+            </div>
+            <div class="grid grid-cols-[1.5fr_1fr_1fr_1fr] gap-3 p-3 border border-slate-200 rounded-lg">
+              <div>Caesar Salad</div>
+              <div>Appetizers</div>
+              <div>$8.50</div>
+              <div><span class="inline-block px-2 py-0.5 rounded-full text-xs leading-5 text-white bg-emerald-500">In Stock</span></div>
+            </div>
+            <div class="grid grid-cols-[1.5fr_1fr_1fr_1fr] gap-3 p-3 border border-slate-200 rounded-lg">
+              <div>Chocolate Lava Cake</div>
+              <div>Desserts</div>
+              <div>$6.75</div>
+              <div><span class="inline-block px-2 py-0.5 rounded-full text-xs leading-5 text-white bg-amber-500">Low</span></div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <!-- Add Item Modal -->
+    <div id="addItemModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+      <div class="bg-white rounded-xl p-6 w-full max-w-md mx-4">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-semibold">Add New Menu Item</h3>
+          <button id="closeModal" class="text-slate-400 hover:text-slate-600 text-2xl">&times;</button>
+        </div>
+        
+        <form id="addItemForm" class="space-y-4">
+          <div>
+            <label for="itemName" class="block text-sm font-medium text-slate-700 mb-1">Item Name</label>
+            <input type="text" id="itemName" name="itemName" required 
+                   class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent">
+          </div>
+          
+          <div>
+            <label for="itemCategory" class="block text-sm font-medium text-slate-700 mb-1">Category</label>
+            <select id="itemCategory" name="itemCategory" required 
+                    class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent">
+              <option value="">Select Category</option>
+              <option value="Appetizers">Appetizers</option>
+              <option value="Mains">Mains</option>
+              <option value="Desserts">Desserts</option>
+              <option value="Beverages">Beverages</option>
+            </select>
+          </div>
+          
+          <div>
+            <label for="itemPrice" class="block text-sm font-medium text-slate-700 mb-1">Price ($)</label>
+            <input type="number" id="itemPrice" name="itemPrice" step="0.01" min="0" required 
+                   class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent">
+          </div>
+          
+          <div>
+            <label for="itemAvailability" class="block text-sm font-medium text-slate-700 mb-1">Availability</label>
+            <select id="itemAvailability" name="itemAvailability" required 
+                    class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent">
+              <option value="">Select Availability</option>
+              <option value="In Stock">In Stock</option>
+              <option value="Low">Low</option>
+              <option value="Out of Stock">Out of Stock</option>
+            </select>
+          </div>
+          
+          <div class="flex gap-3 pt-2">
+            <button type="button" id="cancelBtn" 
+                    class="flex-1 px-4 py-2 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 transition-colors">
+              Cancel
+            </button>
+            <button type="submit" 
+                    class="flex-1 px-4 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700 transition-colors">
+              Add Item
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="mt-6 py-4 text-slate-600 text-sm">
+      <div class="max-w-screen-xl mx-auto px-4">
+        <p>© <span id="year"></span> Restaurant Dashboard</p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Modal functionality
+      const modal = document.getElementById('addItemModal');
+      const addItemBtn = document.getElementById('addItemBtn');
+      const closeModal = document.getElementById('closeModal');
+      const cancelBtn = document.getElementById('cancelBtn');
+      const addItemForm = document.getElementById('addItemForm');
+
+      // Open modal
+      addItemBtn.addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+
+      // Close modal functions
+      function closeModalFunc() {
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+        addItemForm.reset();
+      }
+
+      closeModal.addEventListener('click', closeModalFunc);
+      cancelBtn.addEventListener('click', closeModalFunc);
+
+      // Close modal when clicking outside
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          closeModalFunc();
+        }
+      });
+
+      // Handle form submission
+      addItemForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const formData = new FormData(addItemForm);
+        const itemName = formData.get('itemName');
+        const itemCategory = formData.get('itemCategory');
+        const itemPrice = formData.get('itemPrice');
+        const itemAvailability = formData.get('itemAvailability');
+
+        // Create new menu item row
+        const menuItemsContainer = document.querySelector('.grid.gap-1\\.5');
+        const newItemRow = document.createElement('div');
+        newItemRow.className = 'grid grid-cols-[1.5fr_1fr_1fr_1fr] gap-3 p-3 border border-slate-200 rounded-lg';
+        
+        // Set availability badge color
+        let badgeClass = 'inline-block px-2 py-0.5 rounded-full text-xs leading-5 text-white';
+        if (itemAvailability === 'In Stock') {
+          badgeClass += ' bg-emerald-500';
+        } else if (itemAvailability === 'Low') {
+          badgeClass += ' bg-amber-500';
+        } else {
+          badgeClass += ' bg-red-500';
+        }
+
+        newItemRow.innerHTML = `
+          <div>${itemName}</div>
+          <div>${itemCategory}</div>
+          <div>$${parseFloat(itemPrice).toFixed(2)}</div>
+          <div><span class="${badgeClass}">${itemAvailability}</span></div>
+        `;
+
+        // Insert after header row
+        const headerRow = menuItemsContainer.querySelector('.bg-slate-50');
+        headerRow.after(newItemRow);
+
+        // Update category counts
+        updateCategoryCounts();
+
+        // Close modal and show success message
+        closeModalFunc();
+        showNotification('Menu item added successfully!', 'success');
+      });
+
+      // Update category counts
+      function updateCategoryCounts() {
+        const menuItems = document.querySelectorAll('.grid.gap-1\\.5 > div:not(.bg-slate-50)');
+        const counts = { Appetizers: 0, Mains: 0, Desserts: 0, Beverages: 0 };
+        
+        menuItems.forEach(item => {
+          const category = item.children[1]?.textContent;
+          if (category && counts.hasOwnProperty(category)) {
+            counts[category]++;
+          }
+        });
+
+        // Update display - find elements by their text content
+        const categoryElements = document.querySelectorAll('.grid.grid-cols-2.sm\\:grid-cols-4 .bg-white');
+        categoryElements.forEach(element => {
+          const title = element.querySelector('h3').textContent;
+          const countElement = element.querySelector('p');
+          if (counts.hasOwnProperty(title)) {
+            countElement.textContent = counts[title];
+          }
+        });
+      }
+
+      // Show notification
+      function showNotification(message, type = 'info') {
+        const notification = document.createElement('div');
+        notification.className = `fixed top-4 right-4 px-6 py-3 rounded-lg text-white z-50 ${
+          type === 'success' ? 'bg-emerald-500' : 'bg-sky-500'
+        }`;
+        notification.textContent = message;
+        
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+          notification.remove();
+        }, 3000);
+      }
+    </script>
+  </body>
+  </html>
+
+
